@@ -1,0 +1,20 @@
+{
+  "name": "sleep-mcp",
+  "version": "1.0.0",
+  "description": "Simple MCP server with STDIO transport that sleeps for X seconds",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "sleep-mcp": "src/index.js"
+  },
+  "scripts": {
+    "start": "pkill -f 'node.*sleep-mcp' 2>/dev/null; sleep 1; node src/index.js"
+  },
+  "keywords": ["mcp", "sleep", "stdio"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.0.0"
+  }
+}

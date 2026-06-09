@@ -38,12 +38,15 @@ The server listens on `stdin` for JSON-RPC requests and writes responses to `std
 
 ## Installation
 
+**No build step required.** Just install dependencies:
+
 ```bash
 git clone https://github.com/your-username/sleep-mcp.git
 cd sleep-mcp
 npm install
-npm run build
 ```
+
+The server runs directly from `src/index.js` — no TypeScript, no compilation.
 
 ## Usage with Cline
 
@@ -54,7 +57,7 @@ Add the following to your Cline MCP configuration (`cline_mcp_settings.json`):
   "mcpServers": {
     "sleep-mcp": {
       "command": "node",
-      "args": ["/absolute/path/to/sleep-mcp/dist/index.js"],
+      "args": ["/absolute/path/to/sleep-mcp/src/index.js"],
       "timeout": 1800
     }
   }
@@ -76,7 +79,7 @@ Same configuration:
   "mcpServers": {
     "sleep-mcp": {
       "command": "node",
-      "args": ["/absolute/path/to/sleep-mcp/dist/index.js"],
+      "args": ["/absolute/path/to/sleep-mcp/src/index.js"],
       "timeout": 1800
     }
   }
@@ -86,23 +89,20 @@ Same configuration:
 ## Development
 
 ```bash
-npm run dev      # Run with tsx (hot reload)
-npm run build    # Compile TypeScript → dist/
-npm run start    # Run compiled version
-bash test.sh     # Run the automated test (tools/list + sleep 2s)
+node src/index.js     # Start the server
+bash test.sh          # Run the automated test (tools/list + sleep 2s)
 ```
 
 ## Project structure
 
 ```
 sleep-mcp/
-├── src/index.ts       # MCP server implementation
-├── dist/index.js      # Compiled output
+├── src/index.js       # MCP server implementation (pure JavaScript)
 ├── package.json       # Dependencies & scripts
-├── tsconfig.json      # TypeScript configuration
-└── test.sh            # Quick integration test
+├── test.sh            # Quick integration test
+└── .gitignore
 ```
 
 ## License
 
-ISC# sleep-mcp
+ISC
